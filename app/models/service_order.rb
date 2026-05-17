@@ -2,13 +2,13 @@ class ServiceOrder < ApplicationRecord
   include Discard::Model
   default_scope -> { kept }
 
-  # Relación con Cliente - requerida
+  # Relación con Cliente
   belongs_to :client, optional: false
 
   # Estados posibles de la orden
   enum :status, { pendiente: 'pendiente', en_progreso: 'en_progreso', completada: 'completada' }
 
-  # Generar folio único antes de validar
+  
   before_validation :generate_folio, on: :create
 
   # Validaciones
@@ -20,15 +20,15 @@ class ServiceOrder < ApplicationRecord
 
   private
 
-  # Genera un folio único con formato: ORD-YYYYMMDD-NNNNN
+  # Genera el folio con formato: ORD-YYYYMMDD-NNNNN
   def generate_folio
-    # Loop que intenta generar un folio único
+    
     loop do
-      # Genera 5 dígitos aleatorios hexadecimales
+      # Genera 5 dígitos aleatorios
       random_suffix = SecureRandom.random_bytes(3).unpack1('H*').upcase[0..4]
       candidate_folio = "ORD-#{Date.today.strftime('%Y%m%d')}-#{random_suffix}"
       
-      # Si no existe en la base de datos, úsalo
+      # Revisa si existe o no
       unless ServiceOrder.exists?(folio: candidate_folio)
         self.folio = candidate_folio
         break

@@ -1,7 +1,7 @@
 # Controlador para páginas estáticas
 # Autor: System
 class PagesController < ApplicationController
-  # Página de inicio con estadísticas
+  # Página de inicio
   def home
     @total_clients = Client.count
     @total_orders = ServiceOrder.count

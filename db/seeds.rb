@@ -5,10 +5,10 @@
 Client.discard_all
 ServiceOrder.discard_all
 
-puts "🔄 Limpiando datos anteriores..."
+puts "Limpiando datos anteriores..."
 
 # Crear clientes de prueba
-puts "👤 Creando clientes..."
+puts "Creando clientes..."
 client1 = Client.create!(
   name: "Juan Pérez",
   email: "juan@example.com",
@@ -28,7 +28,7 @@ client3 = Client.create!(
 )
 
 # Crear órdenes de servicio con clientes asignados
-puts "📋 Creando órdenes de servicio..."
+puts "Creando órdenes de servicio..."
 ServiceOrder.create!(
   client: client1,
   title: "Reparación de computadora",
@@ -57,7 +57,7 @@ ServiceOrder.create!(
   status: "pendiente"
 )
 
-puts "\n✅ Seeds completadas exitosamente:"
-puts "   👤 #{Client.count} clientes creados"
-puts "   📋 #{ServiceOrder.count} órdenes de servicio creadas"
-puts "\n💡 Accede a http://localhost:3000 para ver el sistema"
+puts "\nSeeds completadas exitosamente:"
+puts "   #{Client.count} clientes creados"
+puts "   #{ServiceOrder.count} órdenes de servicio creadas"
+puts "\nAccede a http://localhost:3000 para ver el sistema"

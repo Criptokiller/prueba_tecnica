@@ -55,7 +55,7 @@ class ServiceOrdersController < ApplicationController
   end
 
   # DELETE /service_orders/:id
-  # Elimina lógicamente una orden (soft delete)
+  # Elimina una ordenW
   def destroy
     @service_order.discard
 
@@ -87,10 +87,10 @@ class ServiceOrdersController < ApplicationController
   # Genera documento PDF con información de la orden
   def generate_order_pdf(service_order)
     Prawn::Document.new do |pdf|
-      # Estilos
+      
       pdf.font_size 12
 
-      # Encabezado
+      
       pdf.text "ORDEN DE SERVICIO", size: 20, style: :bold, align: :center
       pdf.move_down 20
 
@@ -100,7 +100,7 @@ class ServiceOrdersController < ApplicationController
       pdf.text "Fecha: #{service_order.created_at.strftime('%d/%m/%Y')}", size: 10
       pdf.move_down 15
 
-      # Información del cliente
+      
       pdf.text "INFORMACIÓN DEL CLIENTE", size: 12, style: :bold
       if service_order.client.present?
         pdf.text "Nombre: #{service_order.client.name}", size: 10
@@ -111,7 +111,7 @@ class ServiceOrdersController < ApplicationController
       end
       pdf.move_down 15
 
-      # Detalles de la orden
+      
       pdf.text "DETALLES DE LA ORDEN", size: 12, style: :bold
       pdf.text "Título: #{service_order.title}", size: 10
       pdf.text "Descripción:", size: 10, style: :bold

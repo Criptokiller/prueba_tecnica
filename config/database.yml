@@ -12,8 +12,8 @@ development:
 
 test:
   <<: *default
-  database: sistema_ordenes_test
+  database: sistema_ordenes
 
 production:
   <<: *default
-  database: sistema_ordenes_production
+  database: sistema_ordenes
