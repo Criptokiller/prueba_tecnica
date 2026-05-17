@@ -1,0 +1,67 @@
+<%= form_with(model: client, local: true) do |form| %>
+  <!-- Mostrar errores si existen -->
+  <% if client.errors.any? %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="fas fa-exclamation-circle"></i> 
+      <strong><%= pluralize(client.errors.count, "error") %> encontrado(s):</strong>
+      <ul class="mb-0 mt-2">
+        <% client.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <div class="card-body">
+      <!-- Campo: Nombre -->
+      <div class="mb-3">
+        <%= form.label :name, "Nombre Completo", class: "form-label" %>
+        <%= form.text_field :name, 
+            placeholder: "Ej: Juan Pérez", 
+            class: "form-control #{'is-invalid' if client.errors[:name].any?}",
+            required: true %>
+        <% if client.errors[:name].any? %>
+          <div class="invalid-feedback d-block">
+            <%= client.errors[:name].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Campo: Email -->
+      <div class="mb-3">
+        <%= form.label :email, "Correo Electrónico", class: "form-label" %>
+        <%= form.email_field :email,
+            placeholder: "Ej: juan@example.com",
+            class: "form-control #{'is-invalid' if client.errors[:email].any?}",
+            required: true %>
+        <% if client.errors[:email].any? %>
+          <div class="invalid-feedback d-block">
+            <%= client.errors[:email].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Campo: Teléfono -->
+      <div class="mb-3">
+        <%= form.label :phone, "Teléfono", class: "form-label" %>
+        <%= form.text_field :phone,
+            placeholder: "Ej: +56912345678",
+            class: "form-control #{'is-invalid' if client.errors[:phone].any?}",
+            required: true %>
+        <% if client.errors[:phone].any? %>
+          <div class="invalid-feedback d-block">
+            <%= client.errors[:phone].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="action-buttons">
+        <%= form.submit class: "btn btn-primary btn-primary-custom" %>
+        <%= link_to "Cancelar", clients_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,86 @@
+<%= form_with(model: service_order, local: true) do |form| %>
+  <!-- Mostrar errores si existen -->
+  <% if service_order.errors.any? %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="fas fa-exclamation-circle"></i> 
+      <strong><%= pluralize(service_order.errors.count, "error") %> encontrado(s):</strong>
+      <ul class="mb-0 mt-2">
+        <% service_order.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <div class="card-body">
+      <!-- Campo: Cliente -->
+      <div class="mb-3">
+        <%= form.label :client_id, "Cliente", class: "form-label" %>
+        <%= form.collection_select :client_id, 
+            Client.all, 
+            :id, 
+            :name,
+            { prompt: "Selecciona un cliente" },
+            class: "form-select #{'is-invalid' if service_order.errors[:client_id].any?}",
+            required: true %>
+        <% if service_order.errors[:client_id].any? %>
+          <div class="invalid-feedback d-block">
+            <%= service_order.errors[:client_id].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Campo: Título -->
+      <div class="mb-3">
+        <%= form.label :title, "Título de la Orden", class: "form-label" %>
+        <%= form.text_field :title,
+            placeholder: "Ej: Reparación de computadora",
+            class: "form-control #{'is-invalid' if service_order.errors[:title].any?}",
+            required: true %>
+        <% if service_order.errors[:title].any? %>
+          <div class="invalid-feedback d-block">
+            <%= service_order.errors[:title].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Campo: Descripción -->
+      <div class="mb-3">
+        <%= form.label :description, "Descripción Detallada", class: "form-label" %>
+        <%= form.textarea :description,
+            placeholder: "Describe el trabajo a realizar...",
+            rows: 5,
+            class: "form-control #{'is-invalid' if service_order.errors[:description].any?}",
+            required: true %>
+        <% if service_order.errors[:description].any? %>
+          <div class="invalid-feedback d-block">
+            <%= service_order.errors[:description].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Campo: Estado -->
+      <div class="mb-3">
+        <%= form.label :status, "Estado de la Orden", class: "form-label" %>
+        <%= form.select :status,
+            ServiceOrder.statuses.keys.map { |status| [status.humanize, status] },
+            { prompt: "Selecciona un estado" },
+            class: "form-select #{'is-invalid' if service_order.errors[:status].any?}",
+            required: true %>
+        <% if service_order.errors[:status].any? %>
+          <div class="invalid-feedback d-block">
+            <%= service_order.errors[:status].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="action-buttons">
+        <%= form.submit class: "btn btn-primary btn-primary-custom" %>
+        <%= link_to "Cancelar", service_orders_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+<% end %>

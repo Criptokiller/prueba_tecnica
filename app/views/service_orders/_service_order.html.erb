@@ -1,0 +1,80 @@
+<!-- Tarjeta con información de la orden -->
+<div id="<%= dom_id service_order %>" class="card">
+  <!-- Encabezado de la tarjeta -->
+  <div class="card-header bg-primary text-white">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h5 class="mb-1"><i class="fas fa-file-alt"></i> <%= service_order.title %></h5>
+        <small>Folio: <strong><%= service_order.folio %></strong></small>
+      </div>
+      <span class="badge-status <%= service_order.status %>"><%= service_order.status %></span>
+    </div>
+  </div>
+
+  <!-- Contenido de la tarjeta -->
+  <div class="card-body">
+    <!-- Cliente -->
+    <div class="mb-3">
+      <label class="text-muted small text-uppercase fw-bold">Cliente</label>
+      <% if service_order.client.present? %>
+        <p class="mb-0">
+          <i class="fas fa-user text-primary"></i> 
+          <%= link_to service_order.client.name, client_path(service_order.client) %>
+        </p>
+      <% else %>
+        <p class="mb-0 text-muted">
+          <i class="fas fa-user-slash text-warning"></i> 
+          Sin cliente asignado
+        </p>
+      <% end %>
+    </div>
+
+    <!-- Email del cliente -->
+    <% if service_order.client.present? %>
+      <div class="mb-3">
+        <label class="text-muted small text-uppercase fw-bold">Email del Cliente</label>
+        <p class="mb-0">
+          <i class="fas fa-envelope text-primary"></i>
+          <a href="mailto:<%= service_order.client.email %>"><%= service_order.client.email %></a>
+        </p>
+      </div>
+    <% end %>
+
+    <!-- Teléfono del cliente -->
+    <% if service_order.client.present? %>
+      <div class="mb-3">
+        <label class="text-muted small text-uppercase fw-bold">Teléfono del Cliente</label>
+        <p class="mb-0">
+          <i class="fas fa-phone text-primary"></i>
+          <a href="tel:<%= service_order.client.phone %>"><%= service_order.client.phone %></a>
+        </p>
+      </div>
+    <% end %>
+
+    <!-- Descripción -->
+    <div class="mb-3">
+      <label class="text-muted small text-uppercase fw-bold">Descripción del Trabajo</label>
+      <div class="bg-light p-3 rounded">
+        <%= simple_format(service_order.description) %>
+      </div>
+    </div>
+
+    <!-- Fecha de creación y última actualización -->
+    <div class="row">
+      <div class="col-md-6">
+        <label class="text-muted small text-uppercase fw-bold">Fecha de Creación</label>
+        <p class="mb-0">
+          <i class="fas fa-calendar text-muted"></i>
+          <%= service_order.created_at.strftime("%d/%m/%Y %H:%M") %>
+        </p>
+      </div>
+      <div class="col-md-6">
+        <label class="text-muted small text-uppercase fw-bold">Última Actualización</label>
+        <p class="mb-0">
+          <i class="fas fa-edit text-muted"></i>
+          <%= service_order.updated_at.strftime("%d/%m/%Y %H:%M") %>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

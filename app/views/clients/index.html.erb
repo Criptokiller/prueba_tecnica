@@ -1,0 +1,66 @@
+<!-- Sección de encabezado -->
+<div class="page-header">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1><i class="fas fa-users"></i> Gestión de Clientes</h1>
+        <p class="text-white-50 mb-0">Administra toda la información de tus clientes</p>
+      </div>
+      <%= link_to "➕ Nuevo Cliente", new_client_path, class: "btn btn-light btn-lg" %>
+    </div>
+  </div>
+</div>
+
+<!-- Mensajes de notificación -->
+<% if notice.present? %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="fas fa-check-circle"></i> <%= notice %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% end %>
+
+<!-- Listado de clientes -->
+<% if @clients.any? %>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th width="30%"><i class="fas fa-user"></i> Nombre</th>
+          <th width="35%"><i class="fas fa-envelope"></i> Email</th>
+          <th width="20%"><i class="fas fa-phone"></i> Teléfono</th>
+          <th width="15%" class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @clients.each do |client| %>
+          <tr>
+            <td>
+              <strong><%= client.name %></strong>
+            </td>
+            <td>
+              <a href="mailto:<%= client.email %>"><%= client.email %></a>
+            </td>
+            <td>
+              <a href="tel:<%= client.phone %>"><%= client.phone %></a>
+            </td>
+            <td class="text-center">
+              <div class="btn-group btn-group-sm" role="group">
+                <%= link_to "Ver", client, class: "btn btn-info" %>
+                <%= link_to "Editar", edit_client_path(client), class: "btn btn-warning" %>
+                <%= button_to "Eliminar", client, method: :delete, data: { confirm: "¿Estás seguro?" }, class: "btn btn-danger" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <!-- Estado vacío -->
+  <div class="empty-state">
+    <i class="fas fa-inbox"></i>
+    <h3>No hay clientes registrados</h3>
+    <p class="text-muted">Comienza creando tu primer cliente</p>
+    <%= link_to "➕ Crear Primer Cliente", new_client_path, class: "btn btn-primary btn-primary-custom mt-3" %>
+  </div>
+<% end %>

@@ -1,0 +1,61 @@
+<!-- Encabezado -->
+<div class="page-header">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1><i class="fas fa-file-alt"></i> Detalles de la Orden</h1>
+        <p class="text-white-50 mb-0">Información completa de la orden y cliente</p>
+      </div>
+      <%= link_to "← Volver", service_orders_path, class: "btn btn-light" %>
+    </div>
+  </div>
+</div>
+
+<!-- Notificación -->
+<% if notice.present? %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="fas fa-check-circle"></i> <%= notice %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% end %>
+
+<!-- Información de la orden -->
+<div class="row mb-4">
+  <div class="col-md-8">
+    <%= render @service_order %>
+  </div>
+
+  <!-- Panel de acciones lateral -->
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0"><i class="fas fa-cogs"></i> Acciones</h5>
+      </div>
+      <div class="card-body">
+        <div class="action-buttons flex-column">
+          <%= link_to "✏️ Editar Orden", edit_service_order_path(@service_order), class: "btn btn-warning btn-primary-custom w-100 mb-2" %>
+          <%= link_to "📥 Descargar PDF", download_pdf_service_order_path(@service_order), class: "btn btn-success btn-primary-custom w-100 mb-2" %>
+          <%= button_to "🗑️ Eliminar", @service_order, method: :delete, data: { confirm: "¿Estás seguro? Esta acción no se puede deshacer." }, class: "btn btn-danger btn-danger-custom w-100" %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cambiar estado -->
+    <div class="card mt-3">
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="fas fa-exchange-alt"></i> Cambiar Estado</h5>
+      </div>
+      <div class="card-body">
+        <%= form_with(model: @service_order, local: true) do |form| %>
+          <div class="mb-3">
+            <%= form.select :status,
+                ServiceOrder.statuses.keys.map { |status| [status.humanize, status] },
+                { selected: @service_order.status },
+                class: "form-select" %>
+          </div>
+          <%= form.submit "Actualizar", class: "btn btn-info btn-primary-custom w-100" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

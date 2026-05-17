@@ -1,0 +1,33 @@
+<!-- Tarjeta con información del cliente -->
+<div id="<%= dom_id client %>" class="card">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0"><i class="fas fa-address-card"></i> Información Personal</h5>
+  </div>
+  <div class="card-body">
+    <!-- Campo: Nombre -->
+    <div class="mb-3">
+      <label class="text-muted small text-uppercase fw-bold">Nombre</label>
+      <p class="fs-5 mb-0">
+        <i class="fas fa-user text-primary"></i> <%= client.name %>
+      </p>
+    </div>
+
+    <!-- Campo: Email -->
+    <div class="mb-3">
+      <label class="text-muted small text-uppercase fw-bold">Correo Electrónico</label>
+      <p class="mb-0">
+        <i class="fas fa-envelope text-primary"></i> 
+        <a href="mailto:<%= client.email %>"><%= client.email %></a>
+      </p>
+    </div>
+
+    <!-- Campo: Teléfono -->
+    <div class="mb-0">
+      <label class="text-muted small text-uppercase fw-bold">Teléfono</label>
+      <p class="mb-0">
+        <i class="fas fa-phone text-primary"></i> 
+        <a href="tel:<%= client.phone %>"><%= client.phone %></a>
+      </p>
+    </div>
+  </div>
+</div>

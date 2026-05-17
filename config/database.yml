@@ -1,0 +1,19 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: 5
+  username: cripto
+  password: root
+  host: localhost
+
+development:
+  <<: *default
+  database: sistema_ordenes
+
+test:
+  <<: *default
+  database: sistema_ordenes_test
+
+production:
+  <<: *default
+  database: sistema_ordenes_production

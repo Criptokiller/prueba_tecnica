@@ -1,0 +1,92 @@
+<!-- Encabezado -->
+<div class="page-header">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1><i class="fas fa-file-alt"></i> Gestión de Órdenes</h1>
+        <p class="text-white-50 mb-0">Administra todas tus órdenes de servicio</p>
+      </div>
+      <%= link_to "➕ Nueva Orden", new_service_order_path, class: "btn btn-light btn-lg" %>
+    </div>
+  </div>
+</div>
+
+<!-- Mensajes de notificación -->
+<% if notice.present? %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="fas fa-check-circle"></i> <%= notice %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% end %>
+
+<!-- Listado de órdenes -->
+<% if @service_orders.any? %>
+  <div class="row g-4">
+    <% @service_orders.each do |service_order| %>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <!-- Encabezado de la tarjeta -->
+          <div class="card-header bg-light border-bottom">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h5 class="card-title mb-1"><%= service_order.title %></h5>
+                <small class="text-muted">Folio: <strong><%= service_order.folio %></strong></small>
+              </div>
+              <span class="badge-status <%= service_order.status %>"><%= service_order.status %></span>
+            </div>
+          </div>
+
+          <!-- Contenido de la tarjeta -->
+          <div class="card-body">
+            <!-- Cliente -->
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold">Cliente</label>
+              <p class="mb-0">
+                <i class="fas fa-user text-primary"></i> 
+                <% if service_order.client.present? %>
+                  <%= link_to service_order.client.name, client_path(service_order.client) %>
+                <% else %>
+                  <span class="text-muted">Sin asignar</span>
+                <% end %>
+              </p>
+            </div>
+
+            <!-- Descripción (truncada) -->
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold">Descripción</label>
+              <p class="mb-0 text-truncate" title="<%= service_order.description %>">
+                <%= truncate(service_order.description, length: 80) %>
+              </p>
+            </div>
+
+            <!-- Fecha de creación -->
+            <div>
+              <label class="text-muted small text-uppercase fw-bold">Creada</label>
+              <p class="mb-0">
+                <i class="fas fa-calendar text-muted"></i>
+                <small><%= service_order.created_at.strftime("%d/%m/%Y %H:%M") %></small>
+              </p>
+            </div>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="card-footer bg-light">
+            <div class="btn-group btn-group-sm w-100" role="group">
+              <%= link_to "👁️ Ver", service_order, class: "btn btn-info" %>
+              <%= link_to "✏️ Editar", edit_service_order_path(service_order), class: "btn btn-warning" %>
+              <%= button_to "🗑️ Eliminar", service_order, method: :delete, data: { confirm: "¿Estás seguro?" }, class: "btn btn-danger" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <!-- Estado vacío -->
+  <div class="empty-state">
+    <i class="fas fa-inbox"></i>
+    <h3>No hay órdenes registradas</h3>
+    <p class="text-muted">Comienza creando tu primera orden de servicio</p>
+    <%= link_to "➕ Crear Primera Orden", new_service_order_path, class: "btn btn-primary btn-primary-custom mt-3" %>
+  </div>
+<% end %>
